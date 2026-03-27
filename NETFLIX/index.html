@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netflix</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Netflix</h1>
+        <p>Escolha um perfil para continuar</p>
+    </header>
+
+    <main>
+        <section aria-labelledby="profiles-title">
+            <h2 id="profiles-title">Quem está assistindo?</h2>
+            <ul class="profiles-wrapper">
+                <li>
+                    <ul class="profiles">
+                        <a href="catalogo/catalogo.html" class="profile">
+                            <figure>
+                                <img src="assets/Perfil 1.webp" alt="Selfie de um gatinho com uma presilha de cabelo.">
+                                <figcaption>Isabela</figcaption>
+                            </figure>
+                        </a>
+                        <a href="catalogo/catalogo.html" class="profile">
+                            <figure>
+                                <img src="assets/perfil 2.jpg" alt="Macaquinho mostrando a língua.">
+                                <figcaption>Fernanda</figcaption>
+                            </figure>
+                        </a>
+                        <a href="catalogo/catalogo.html" class="profile">
+                            <figure>
+                                <img src="assets/perfil-3.jpg" alt="Cachorrinho com um chapéu de festa.">
+                                <figcaption>Gustavo</figcaption>
+                            </figure>
+                        </a>
+                        <a href="catalogo/catalogo.html" class="profile">
+                            <figure>
+                                <img src="assets/perfil-4.jpg" alt="Cachorrinho com um chapéu de festa.">
+                                <figcaption>Maria Eduarda</figcaption>
+                            </figure>
+                        </a>
+                        <button class="manage-btn">Gerenciar Perfil</button>
+                    </ul>
+                </li>
+            </ul>
+        </section>
+    </main>
+
+    <script>
+        // Armazenar perfil ativo no localStorage
+        document.addEventListener('DOMContentLoaded', () => {
+            const profileLinks = document.querySelectorAll('.profile');
+
+            profileLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    const figure = link.querySelector('figure');
+                    const img = figure.querySelector('img');
+                    const figcaption = figure.querySelector('figcaption');
+
+                    if (img && figcaption) {
+                        const nomePerfil = figcaption.textContent.trim();
+                        const imagemPerfil = img.src;
+
+                        // Armazenar no localStorage
+                        localStorage.setItem('perfilAtivoNome', nomePerfil);
+                        localStorage.setItem('perfilAtivoImagem', imagemPerfil);
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
